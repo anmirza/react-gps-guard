@@ -28,8 +28,7 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "prepare": "npm run build",
-    "sementic-release": "sementic-release"
+    "prepare": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -60,8 +59,5 @@
     "react-dom": "^18.2.0",
     "tsup": "^8.0.2",
     "typescript": "^5.4.2"
-  },
-  "dependencies": {
-    "sementic-release": "^1.5.1"
   }
 }
