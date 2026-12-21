@@ -21,12 +21,15 @@
     "styles.d.ts",
     "README.md"
   ],
-  "publishConfig": {"access": "public"},
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "sementic-release": "sementic-release"
   },
   "repository": {
     "type": "git",
@@ -57,5 +60,8 @@
     "react-dom": "^18.2.0",
     "tsup": "^8.0.2",
     "typescript": "^5.4.2"
+  },
+  "dependencies": {
+    "sementic-release": "^1.5.1"
   }
 }
