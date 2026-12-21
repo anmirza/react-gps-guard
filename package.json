@@ -32,7 +32,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/anmirza/react-gps-guard.git"
+    "url": "git+https://github.com/anmirza/react-gps-guard.git"
   },
   "keywords": [
     "react",
