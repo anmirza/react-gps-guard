@@ -1,7 +1,7 @@
 {
   "name": "react-gps-guard",
-  "version": "2.2.0",
-  "description": "A production-quality React component and hook for handling GPS/Geolocation permissions and tracking.",
+  "version": "2.0.1",
+  "description": "A React component and hook for handling GPS/Geolocation permissions and tracking.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
