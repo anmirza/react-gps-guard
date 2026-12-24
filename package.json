@@ -22,8 +22,7 @@
     "README.md"
   ],
   "publishConfig": {
-    "access": "public",
-   "registry": "https://npmjs.org"
+    "registry": "https://npmjs.org"
   },
   "scripts": {
     "build": "tsup",
@@ -33,7 +32,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anmirza/react-gps-guard.git"
+    "url": "git+https://github.com"
   },
   "keywords": [
     "react",
