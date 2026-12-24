@@ -1,16 +1,38 @@
+
 export default {
-    branches: ["main", {name: "next", prerelease: true}],
-    plugins: [
-        '@semantic-release/commit-analyzer',
-        '@semantic-release/release-notes-generator',
-        '@semantic-release/npm',
-        '@semantic-release/github',
-        [
-        '@semantic-release/git',
-        {
-            assets: ['package.json'],
-            message: 'chore(release): ${nextRelease.version} [skip ci]',
-        },
-        ],
+  branches: [
+    'main',
+    {
+      name: 'next',
+      prerelease: true,
+    },
+  ],
+
+  plugins: [
+    '@semantic-release/commit-analyzer',
+    '@semantic-release/release-notes-generator',
+
+    [
+      '@semantic-release/npm',
+      {
+        npmPublish: true,
+      },
     ],
-}
+
+    [
+      '@semantic-release/github',
+      {
+        successComment: false,
+        failComment: false,
+      },
+    ],
+
+    [
+      '@semantic-release/git',
+      {
+        assets: ['package.json'],
+        message: 'chore(release): ${nextRelease.version} [skip ci]',
+      },
+    ],
+  ],
+};
