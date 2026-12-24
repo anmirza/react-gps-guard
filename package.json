@@ -22,7 +22,7 @@
     "README.md"
   ],
   "publishConfig": {
-    "registry": "https://npmjs.org"
+    "registry": "https://registory.npmjs.org"
   },
   "scripts": {
     "build": "tsup",
