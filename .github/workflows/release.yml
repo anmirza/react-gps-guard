@@ -45,6 +45,26 @@ jobs:
             - name: Verify npm signatures
               run: npm audit signatures
 
+            - name: Diagnose npm OIDC
+              run: |
+                  echo "Node version:"
+                  node --version
+
+                  echo "npm version:"
+                  npm --version
+
+                  echo "Semantic release dependencies:"
+                  npm ls semantic-release @semantic-release/npm
+
+                  echo "Registry:"
+                  npm config get registry
+
+                  echo "GitHub OIDC availability:"
+                  node -e "
+                    console.log('OIDC URL:', !!process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+                    console.log('OIDC TOKEN:', !!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN);
+                  "
+
             - name: Release
               run: npx semantic-release
               env:
