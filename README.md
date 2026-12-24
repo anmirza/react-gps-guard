@@ -369,4 +369,3 @@ For example, to change the primary button color:
 
 ## License
 MIT
-# react-gps-guard
