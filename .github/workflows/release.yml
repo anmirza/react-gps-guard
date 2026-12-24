@@ -65,6 +65,55 @@ jobs:
                     console.log('OIDC TOKEN:', !!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN);
                   "
 
+            - name: Test npm OIDC exchange
+              shell: bash
+              env:
+                  NODE_AUTH_TOKEN: ""
+                  NPM_CONFIG_USERCONFIG: /dev/null
+              run: |
+                  set -euo pipefail
+
+                  echo "Checking GitHub OIDC availability..."
+
+                  test -n "$ACTIONS_ID_TOKEN_REQUEST_URL"
+                  test -n "$ACTIONS_ID_TOKEN_REQUEST_TOKEN"
+
+                  echo "GitHub OIDC environment available."
+
+                  echo "Requesting npm audience token..."
+
+                  RESPONSE=$(curl -sS -G \
+                    -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+                    --data-urlencode "audience=npm:registry.npmjs.org" \
+                    "$ACTIONS_ID_TOKEN_REQUEST_URL")
+
+                  OIDC_TOKEN=$(node -e \
+                    'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d);if(!j.value)process.exit(1);process.stdout.write(j.value)})' \
+                    <<< "$RESPONSE")
+
+                  echo "GitHub issued an OIDC token."
+
+                  echo "Exchanging token with npm..."
+
+                  EXCHANGE=$(curl -sS -w '\n%{http_code}' \
+                    -X POST \
+                    -H "Content-Type: application/json" \
+                    https://registry.npmjs.org/-/npm/v1/oidc/token/exchange \
+                    -d "{\"oidcToken\":\"$OIDC_TOKEN\"}")
+
+                  HTTP_CODE=$(echo "$EXCHANGE" | tail -n 1)
+
+                  echo "npm exchange HTTP status: $HTTP_CODE"
+
+                  if [ "$HTTP_CODE" != "200" ]; then
+                    echo "npm OIDC exchange failed."
+                    echo "$EXCHANGE" | sed '$d' | \
+                      node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{const j=JSON.parse(d);console.log(JSON.stringify({error:j.error,message:j.message},null,2))}catch{console.log("Non-JSON response")}})'
+                    exit 1
+                  fi
+
+                  echo "npm OIDC exchange successful."
+
             - name: Release
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
